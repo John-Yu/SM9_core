@@ -192,11 +192,7 @@ impl<P: GroupParams> PartialEq for G<P> {
         let z1_cubed = self.z * z1_squared;
         let z2_cubed = other.z * z2_squared;
 
-        if self.y * z2_cubed != other.y * z1_cubed {
-            return false;
-        }
-
-        true
+        self.y * z2_cubed == other.y * z1_cubed
     }
 }
 impl<P: GroupParams> Eq for G<P> {}
