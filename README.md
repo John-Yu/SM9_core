@@ -1,5 +1,10 @@
 # sm9_core
 
+[![CI](https://github.com/John-Yu/SM9_core/actions/workflows/rust.yml/badge.svg)](https://github.com/John-Yu/SM9_core/actions/workflows/rust.yml)
+[![crates.io](https://img.shields.io/crates/v/sm9_core.svg)](https://crates.io/crates/sm9_core)
+[![docs.rs](https://img.shields.io/docsrs/sm9_core)](https://docs.rs/sm9_core)
+[![License](https://img.shields.io/crates/l/sm9_core.svg)](https://github.com/John-Yu/SM9_core#license)
+
 This is a [pairing cryptography](https://en.wikipedia.org/wiki/Pairing-based_cryptography) library written in pure Rust.
 It makes use of the Barreto-Naehrig (BN) curve construction from "[SM9](https://en.wikipedia.org/wiki/SM9_(cryptography_standard)) identity-based  cryptographic algorithms" as well as [ISO/IEC 11770](https://www.iso.org/standard/82709.html) to provide two cyclic groups **G <sub>1 </sub>** and **G <sub>2 </sub>**, with an R-ate pairing:
 
