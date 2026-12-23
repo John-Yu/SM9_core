@@ -1,13 +1,28 @@
 # sm9_core
 
+[![CI](https://github.com/John-Yu/SM9_core/actions/workflows/rust.yml/badge.svg)](https://github.com/John-Yu/SM9_core/actions/workflows/rust.yml)
+[![crates.io](https://img.shields.io/crates/v/sm9_core.svg)](https://crates.io/crates/sm9_core)
+[![docs.rs](https://img.shields.io/docsrs/sm9_core)](https://docs.rs/sm9_core)
+[![License](https://img.shields.io/crates/l/sm9_core.svg)](https://github.com/John-Yu/SM9_core#license)
+
 This is a [pairing cryptography](https://en.wikipedia.org/wiki/Pairing-based_cryptography) library written in pure Rust.
 It makes use of the Barreto-Naehrig (BN) curve construction from "[SM9](https://en.wikipedia.org/wiki/SM9_(cryptography_standard)) identity-based  cryptographic algorithms" as well as [ISO/IEC 11770](https://www.iso.org/standard/82709.html) to provide two cyclic groups **G <sub>1 </sub>** and **G <sub>2 </sub>**, with an R-ate pairing:
 
 *e: G <sub>1 </sub> × G <sub>2 </sub> → G <sub>T </sub>*
 
+## Highlights
+
+* Pure Rust implementation of SM9 pairing-friendly curve arithmetic and the R-ate pairing.
+* `#![no_std]` compatible; currently requires a global allocator through `alloc`.
+* `#![forbid(unsafe_code)]` for this crate.
+* Public field and group types: `Fr`, `Fq`, `Fq2`, `G1`, `G2`, and `Gt`.
+* Compressed and uncompressed point encodings for `G1` and `G2`.
+* `pairing`, `fast_pairing`, and reusable `G2Prepared` precomputation.
+
 ## Security warnings
 
 This library, like other pairing cryptography libraries implementing this construction, is not resistant to side-channel attacks.
+Scalar multiplication, field inversion, exponentiation, and equality comparisons are not guaranteed to be constant-time.
 
 ## Usage
 
@@ -15,7 +30,7 @@ Add the `sm9_core` crate to your dependencies in `Cargo.toml`
 
 ```toml
 [dependencies]
-sm9_core = "0.5.0"
+sm9_core = "0.5.1"
 ```
 
 ## API
@@ -24,8 +39,8 @@ sm9_core = "0.5.0"
 * `G1` is a point on the BN curve E/Fq : y <sup>2 </sup> = x <sup>3 </sup> + b
 * `G2` is a point on the twisted BN curve E'/Fq2 : y <sup>2 </sup> = x <sup>3 </sup> + b x i
 * `Gt` is a group element (written multiplicatively)
-* `pairing()` is a  API to compute R-ate Pairing G2 x G1 -> GT
-* `fast_pairing()` is another  API to compute R-ate Pairing G2 x G1 -> GT
+* `pairing()` is an API to compute the R-ate pairing `e: G1 × G2 -> GT`
+* `fast_pairing()` is another API to compute the R-ate pairing `e: G1 × G2 -> GT`
 
 ### Examples
 

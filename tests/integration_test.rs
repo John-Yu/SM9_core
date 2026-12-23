@@ -189,3 +189,60 @@ fn test_fr_from_str() {
     assert_eq!(a, b);
     assert_eq!(a + b, b + a);
 }
+
+#[test]
+fn test_fr_random_crypto() {
+    use rand::{SeedableRng, rngs::StdRng};
+
+    let seed = [42u8; 32];
+    let mut crypto_rng = StdRng::from_seed(seed);
+    let mut legacy_rng = StdRng::from_seed(seed);
+
+    assert_eq!(
+        Fr::random_crypto(&mut crypto_rng),
+        Fr::random(&mut legacy_rng)
+    );
+}
+
+#[test]
+fn test_fq2_from_slice_rejects_invalid_coordinates() {
+    let invalid = [0xFFu8; 64];
+    assert!(Fq2::from_slice(&invalid).is_none());
+
+    let mut invalid_c1 = [0u8; 64];
+    invalid_c1[..32].fill(0xFF);
+    assert!(Fq2::from_slice(&invalid_c1).is_none());
+
+    let mut invalid_c0 = [0u8; 64];
+    invalid_c0[32..].fill(0xFF);
+    assert!(Fq2::from_slice(&invalid_c0).is_none());
+
+    assert!(Fq2::from_slice(&[0u8; 63]).is_none());
+}
+
+#[test]
+fn test_g2_decoding_rejects_invalid_coordinates() {
+    let mut compressed = [0xFFu8; 65];
+    compressed[0] = 2;
+    assert!(matches!(
+        G2::from_compressed(&compressed),
+        Err(CurveError::InvalidEncoding)
+    ));
+    assert!(matches!(
+        G2::from_compressed(&compressed[..64]),
+        Err(CurveError::InvalidEncoding)
+    ));
+
+    let invalid = [0xFFu8; 128];
+    assert!(matches!(
+        G2::from_slice(&invalid),
+        Err(CurveError::InvalidEncoding)
+    ));
+
+    let mut uncompressed = [0xFFu8; 129];
+    uncompressed[0] = 4;
+    assert!(matches!(
+        G2::from_uncompressed(&uncompressed),
+        Err(CurveError::InvalidEncoding)
+    ));
+}
