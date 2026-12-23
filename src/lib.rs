@@ -27,7 +27,7 @@ mod u512;
 
 use alloc::fmt::Debug;
 use core::ops::{Add, AddAssign, Mul, MulAssign, Neg, Sub, SubAssign};
-use rand::RngCore;
+use rand::{CryptoRng, RngCore};
 
 pub use crate::pairings::G2Prepared;
 use crate::{
@@ -145,8 +145,17 @@ impl Fr {
     pub fn inverse(&self) -> Option<Self> {
         self.0.inverse().map(Fr)
     }
-    /// Get a random element
+    /// Get a random element.
+    ///
+    /// This method only requires [`RngCore`] for backwards compatibility.
+    /// New code generating secret scalars should use [`Fr::random_crypto`].
     pub fn random<R: RngCore + ?Sized>(rng: &mut R) -> Self {
+        Fr(fields::Fr::random(rng))
+    }
+    /// Get a random element from a cryptographically secure RNG.
+    ///
+    /// The [`CryptoRng`] bound requires a cryptographically secure RNG.
+    pub fn random_crypto<R: RngCore + CryptoRng + ?Sized>(rng: &mut R) -> Self {
         Fr(fields::Fr::random(rng))
     }
     /// Returns true if element is the additive identity.
